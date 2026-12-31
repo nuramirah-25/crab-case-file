@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRAB case file</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbf9;--ink:#0b0b0b;--quiet:#5c5c58;--red:#e4002b;--line:#d8d6cf;--card:#fff;--dark:#0e0e0e;--onDark:#f4f2ed;--onDarkQuiet:#c9c6bf;--onDarkFaint:#8d8a84;--darkLine:#4a4a46;--darkCard:#1b1b19}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--dark);color:var(--onDark)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
+.stamp{display:inline-block;border:2px solid var(--red);color:var(--red);font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;padding:7px 10px;margin-bottom:20px}
+h1{font:800 clamp(34px,5.4vw,52px)/1.05 Archivo,sans-serif;margin:0 0 16px}
+.hero p{color:var(--onDarkQuiet);max-width:46ch;margin:0 0 8px}
+.meta{font:400 13px/1.5 'IBM Plex Mono',monospace;color:var(--onDarkFaint);margin-top:22px}
+</style>
+<section class="band hero">
+<div class="wrap">
+<div>
+<span class="stamp">CASE FILE · SMJX 3323</span>
+<h1>The ward was the reservoir, not the patients</h1>
+<p>An ICU reports ventilator pneumonia and bloodstream infections. The organism shrugs off carbapenems and pumps out everything else. This is the investigation.</p>
+<div class="meta">Carbapenem-resistant <em>Acinetobacter baumannii</em><br>WHO Critical priority pathogen, 2024</div>
+</div>
+<figure id="heroFig" style="margin:0"></figure>
+</div>
+</section>
+
+<style>
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.fig{background:var(--bg);padding:22px 18px}
+.fig b{display:block;font:800 clamp(28px,4vw,40px)/1 Archivo,sans-serif;color:var(--red)}
+.fig span{display:block;font-size:13.5px;color:var(--quiet);margin-top:7px}
+</style>
+<section class="figures">
+<div class="fig"><b>53.9%</b><span>of CRAB patients died in a Kuala Lumpur ICU (48 of 89)</span></div>
+<div class="fig"><b>99%</b><span>of those isolates carried the gene for the enzyme that destroys carbapenems</span></div>
+<div class="fig"><b>US$281M</b><span>attributable US healthcare cost in one year</span></div>
+<div class="fig"><b>65×</b><span>more enzyme produced once a jumping gene lands in front of the switch</span></div>
+</section>
+
+<style>
+h2{font:800 clamp(24px,3.2vw,34px)/1.1 Archivo,sans-serif;margin:0 0 10px}
+.lede{color:var(--quiet);max-width:62ch;margin:0 0 26px}
+.lockers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.lock{background:var(--card);border:1px solid var(--line);padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit;min-height:44px}
+.lock:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.lock .top{display:flex;gap:10px;align-items:baseline;padding:16px 16px 0}
+.lock .num{font:600 12px/1 'IBM Plex Mono',monospace;color:var(--red)}
+.lock .ttl{font-weight:600;font-size:16.5px}
+.lock .sub{padding:6px 16px 16px;font-size:14px;color:var(--quiet)}
+.lock .body{display:none;padding:0 16px 18px;font-size:14.5px;border-top:1px solid var(--line);margin-top:4px;padding-top:14px}
+.lock[aria-expanded=true] .body{display:block}
+.lock[aria-expanded=true]{border-color:var(--red)}
+.lock .body p{margin:0 0 10px}
+.lock .src{font:400 12.5px/1.4 'IBM Plex Mono',monospace;color:var(--quiet)}
+</style>
+<section class="band">
+<div class="wrap">
+<h2>Four evidence lockers</h2>
+<p class="lede">Each one answers a different question the lab asked. Open them in any order.</p>
+<div class="lockers" id="lockers"></div>
+</div>
+</section>
+
+<style>
+.barrier{background:var(--dark);color:var(--onDark)}
+.barrier h2{color:var(--onDark)}
+.barrier .lede{color:var(--onDarkQuiet)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.btn{background:transparent;border:1px solid var(--darkLine);color:var(--onDark);padding:11px 15px;min-height:44px;font:600 14.5px Archivo,sans-serif;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.verdict{border-left:3px solid var(--red);padding:14px 16px;background:var(--darkCard);max-width:66ch}
+.verdict strong{display:block;margin-bottom:6px;font-size:17px}
+.verdict span{font-size:14.5px;color:var(--onDarkQuiet)}
+</style>
+<section class="band barrier">
+<div class="wrap">
+<h2>Which barrier stops the drug?</h2>
+<p class="lede">Pick an antibiotic and see where <em>A. baumannii</em> defeats it.</p>
+<div class="btns" id="drugBtns"></div>
+<figure id="barrierFig" style="margin:0 0 18px"></figure>
+<div class="verdict" id="verdict"></div>
+</div>
+</section>
+
+<style>
+.tube{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
+@media(max-width:700px){.tube{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);background:var(--card);padding:16px}
+.panel h3{margin:0 0 4px;font-size:17px}
+.panel .k{font:800 30px/1 Archivo,sans-serif;margin:10px 0 4px}
+.panel .k.good{color:var(--red)}
+.panel p{margin:0;font-size:14px;color:var(--quiet)}
+.slider{margin:22px 0 6px;max-width:460px}
+.slider label{display:block;font-size:14px;margin-bottom:8px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--red)}
+.caveat{border:1px solid var(--line);padding:14px 16px;margin-top:22px;font-size:14px;color:var(--quiet);max-width:70ch}
+.caveat b{color:var(--ink)}
+</style>
+<section class="band">
+<div class="wrap">
+<h2>The engineering answer: deny the biofilm its surface</h2>
+<p class="lede">Every resistance mechanism defends against chemistry. None defends against texture. A micro-pattern etched 3&nbsp;µm deep gives cells nothing to grip.</p>
+<figure id="tubeFig" style="margin:0"></figure>
+<div class="tube">
+<div class="panel"><h3>Plain PDMS surface</h3><div class="k">2.74</div><p>log units of bacteria recovered (a log scale: each step is ten times fewer)</p></div>
+<div class="panel"><h3>Micro-patterned surface</h3><div class="k good">0.88</div><p>log units — a drop of 1.86, meaning about 98.6% fewer bacteria</p></div>
+</div>
+<div class="slider">
+<label for="vapCount">Ventilated patients in your ICU per year: <output id="vapOut">500</output></label>
+<input type="range" id="vapCount" min="100" max="2000" step="50" value="500">
+<p id="vapResult" style="font-size:15px;margin:10px 0 0"></p>
+</div>
+<div class="caveat">
+<b>Stated honestly:</b> the NASCENT silver-tube trial was funded by the manufacturer and showed no difference in mortality, intubation time or length of stay. The micro-pattern study was <em>in vitro</em> only, with authors employed by the technology's company, and tested no actual tubes. Neither study targeted carbapenem-resistant strains. The open question for a precision engineer is whether a silver coating flattens the 3&nbsp;µm features that do the work.
+</div>
+</div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--quiet)}
+footer a{color:inherit}
+footer ul{margin:10px 0 0;padding-left:18px}
+footer li{margin-bottom:5px}
+</style>
+<footer class="band"><div class="wrap">
+<strong style="color:var(--ink)">Sources</strong>
+<ul>
+<li>Woon et al. (2021) <em>Antibiotics</em> 10(11):1340 — Kuala Lumpur ICU cohort</li>
+<li>Woon et al. (2023) <em>Microorganisms</em> 11(4):1073 — UMMC neonatal ICU outbreak</li>
+<li>Wong et al. (2019) <em>Front. Microbiol.</em> 10:2809 — IS<em>Aba1</em> and OXA expression</li>
+<li>Pogue et al. (2022) <em>BMC Infect. Dis.</em> 22:36 — US burden, 250 hospitals</li>
+<li>Kaye et al. (2023) <em>Lancet Infect. Dis.</em> 23(9):1072 — ATTACK trial</li>
+<li>May et al. (2014) <em>Clin. Transl. Med.</em> 3:8 — micro-patterned surfaces</li>
+<li>Kollef et al. (2008) <em>JAMA</em> 300(7):805 — NASCENT trial</li>
+<li>CDC (2019) AR Threats Report; WHO (2024) Bacterial Priority Pathogens List</li>
+</ul>
+</div></footer>
+
+<script>
+{
+const ns='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// hero: the clone chain
+const heroFig=document.getElementById('heroFig');
+heroFig.innerHTML='<svg viewBox="0 0 420 260" role="img" aria-label="One strain links sink, syringe driver, hands and three babies" style="width:100%;height:auto"><text x="10" y="18" fill="#8d8a84" font-size="11" font-family="IBM Plex Mono,monospace">DNA fingerprinting: 95.2% match — one strain</text>'
++['Milk-room sink','Shared syringe driver','Worker hand swab'].map((t,i)=>
+ '<g><rect x="10" y="'+(38+i*46)+'" width="170" height="34" fill="none" stroke="#4a4a46"/><text x="22" y="'+(60+i*46)+'" fill="#f4f2ed" font-size="12.5">'+esc(t)+'</text>'
+ +'<path d="M180 '+(55+i*46)+'H246" stroke="#e4002b" stroke-width="1.5"/></g>').join('')
++'<rect x="248" y="38" width="160" height="126" fill="none" stroke="#e4002b" stroke-width="2"/>'
++'<text x="262" y="62" fill="#f4f2ed" font-size="13" font-weight="600">9 preterm infants</text>'
++'<text x="262" y="86" fill="#c9c6bf" font-size="12">5 colonised — all survived</text>'
++'<text x="262" y="108" fill="#c9c6bf" font-size="12">4 infected</text>'
++'<text x="262" y="132" fill="#e4002b" font-size="12" font-weight="600">3 of those 4 died</text>'
++'<text x="10" y="196" fill="#8d8a84" font-size="11" font-family="IBM Plex Mono,monospace">UMMC neonatal ICU, Jan–Feb 2017</text>'
++'<text x="10" y="226" fill="#c9c6bf" font-size="12">The same strain sat in the sink, on shared</text>'
++'<text x="10" y="244" fill="#c9c6bf" font-size="12">equipment, and on unwashed hands.</text></svg>';
+
+// evidence lockers
+const lockers=[
+ {n:'01',t:'Why carbapenems fail',s:'Four defences, one decisive',
+  b:'<p>Carbapenems get in through small protein channels in the outer membrane, then attach to the enzymes that build the cell wall. With those blocked, the wall cannot be finished and the cell bursts.</p><p>This bacterium blocks that at four points: it makes fewer channels, it pumps the drug back out, it produces enzymes that cut the drug apart, and it alters the wall-building enzymes so the drug binds poorly. <strong>The enzymes are the decisive step.</strong></p>',
+  src:'Wong et al. 2019; Scoffone et al. 2025'},
+ {n:'02',t:'How resistance switched on',s:'A jumping gene landed in front of a switch',
+  b:'<p>Every <em>A. baumannii</em> is born carrying a gene called <em>bla</em>OXA-51, barely switched on and harmless. Two things change that. First it picks up a second gene, <em>bla</em>OXA-23, from another bacterium.</p><p>Then IS<em>Aba1</em> &mdash; a short piece of DNA that can jump to a new position, carrying a strong "on switch" with it &mdash; lands directly in front of an OXA gene. Output of the acquired gene rose 2 to 8 times; output of the gene it was born with rose <strong>25 to 65 times</strong>.</p>',
+  src:'Wong et al. 2019; Woon et al. 2021'},
+ {n:'03',t:'Why the outbreak persisted',s:'Slime layer and a tough outer coat',
+  b:'<p>On a surface these bacteria build a protective slime layer, a biofilm. Inside it, antibiotics diffuse slowly and the cells grow slowly, so doses that kill free-floating bacteria do not kill these. Packed tightly together, they also swap resistance genes easily.</p><p>A thick sugar coat lets the cell survive disinfectant and drying, so it waits on a bed rail or in a sink until hands or shared equipment carry it to the next patient.</p>',
+  src:'Scoffone et al. 2025; Woon et al. 2023'},
+ {n:'04',t:'What treatment is left',s:'Colistin, and one newer combination',
+  b:'<p>In the Kuala Lumpur ICU only 11% of isolates could still be killed by amikacin or gentamicin. Colistin, an older reserve antibiotic, still worked on every one &mdash; but it damages the kidneys and does not reach lung tissue well.</p><p>A newer combination gave 19% deaths at 28 days against colistin\'s 32%, with far less kidney damage. But the trial showed it was <strong>no worse</strong> than colistin, not better. One patient in five still died.</p>',
+  src:'Woon et al. 2021; Kaye et al. 2023'}];
+document.getElementById('lockers').innerHTML=lockers.map((l,i)=>
+ '<button class="lock" aria-expanded="false" data-i="'+i+'"><div class="top"><span class="num">'+l.n+'</span><span class="ttl">'+esc(l.t)+'</span></div><div class="sub">'+esc(l.s)+'</div><div class="body">'+l.b+'<p class="src">'+esc(l.src)+'</p></div></button>').join('');
+document.getElementById('lockers').addEventListener('click',e=>{
+ const b=e.target.closest('.lock'); if(!b)return;
+ b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true');
+});
+
+// barrier explorer
+const drugs=[
+ {k:'Carbapenem',stop:2,v:'Cut apart by enzymes before it reaches the cell wall',d:'Fewer entry channels slow it down and pumps remove some of it, but the decisive step is enzymatic: OXA enzymes break the drug apart. 99% of the Kuala Lumpur isolates carried the gene for one.'},
+ {k:'Fluoroquinolone',stop:1,v:'Pumped straight back out',d:'The AdeABC pump exports several unrelated antibiotic families. This is why the bacterium resists many drug types at once, and it is the efflux described in the scenario.'},
+ {k:'Aminoglycoside',stop:0,v:'Mostly stopped at the outer membrane',d:'The outer membrane is hard to cross and the bacterium also carries enzymes that disable this family. Only 11% of isolates in the Malaysian ICU could still be killed by amikacin or gentamicin.'},
+ {k:'Colistin',stop:3,v:'Still gets through \u2014 for now',d:'Colistin attacks the outer membrane directly instead of passing through channels, so none of the first three defences stop it. Every isolate in the Kuala Lumpur study was still killed by it, but resistance is beginning to appear and the drug damages the kidneys.'}];
+const stops=['Outer membrane','Pumped out','Enzyme attack','Reaches cell wall'];
+let pick=0;
+document.getElementById('drugBtns').innerHTML=drugs.map((d,i)=>'<button class="btn" data-d="'+i+'" aria-pressed="'+(i===0)+'">'+esc(d.k)+'</button>').join('');
+const bFig=document.getElementById('barrierFig'),vEl=document.getElementById('verdict');
+function drawBarrier(){
+ const d=drugs[pick],w=760;
+ const xs=[120,280,440,610];
+ let s='<svg viewBox="0 0 760 150" role="img" aria-label="Where '+esc(d.k)+' is stopped" style="width:100%;height:auto">';
+ s+='<line x1="40" y1="60" x2="700" y2="60" stroke="#4a4a46"/>';
+ s+='<text x="40" y="34" fill="#f4f2ed" font-size="13" font-weight="600">'+esc(d.k)+'</text>';
+ stops.forEach((t,i)=>{
+  const blocked=i===d.stop&&d.stop<3,passed=i<d.stop||(d.stop===3);
+  const col=blocked?'#e4002b':(passed?'#6f6f6a':'#3a3a37');
+  s+='<circle cx="'+xs[i]+'" cy="60" r="11" fill="none" stroke="'+col+'" stroke-width="'+(blocked?2.5:1.5)+'"/>';
+  if(blocked){s+='<line x1="'+(xs[i]-6)+'" y1="54" x2="'+(xs[i]+6)+'" y2="66" stroke="#e4002b" stroke-width="2.5"/><line x1="'+(xs[i]+6)+'" y1="54" x2="'+(xs[i]-6)+'" y2="66" stroke="#e4002b" stroke-width="2.5"/>';}
+  else if(passed){s+='<circle cx="'+xs[i]+'" cy="60" r="4" fill="#6f6f6a"/>';}
+  s+='<text x="'+xs[i]+'" y="96" text-anchor="middle" fill="'+(blocked?'#f4f2ed':'#8d8a84')+'" font-size="12" font-weight="'+(blocked?600:400)+'">'+esc(t)+'</text>';
+ });
+ if(d.stop===3)s+='<text x="40" y="130" fill="#c9c6bf" font-size="12">Drug survives all three barriers.</text>';
+ s+='</svg>';
+ bFig.innerHTML=s;
+ vEl.innerHTML='<strong>'+esc(d.v)+'</strong><span>'+esc(d.d)+'</span>';
+}
+document.getElementById('drugBtns').addEventListener('click',e=>{
+ const b=e.target.closest('.btn'); if(!b)return;
+ pick=+b.dataset.d;
+ document.querySelectorAll('#drugBtns .btn').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.d===pick)));
+ drawBarrier();
+});
+drawBarrier();
+
+// tube comparison figure
+document.getElementById('tubeFig').innerHTML='<svg viewBox="0 0 760 170" role="img" aria-label="Micro-pattern cuts bacteria by about 98.6 percent" style="width:100%;height:auto">'
++'<text x="12" y="20" font-size="13" font-weight="600" fill="currentColor">Bacteria recovered from a silicone surface</text>'
++'<rect x="12" y="44" width="430" height="30" fill="#b8b5ad"/><text x="452" y="64" font-size="13" fill="currentColor">Plain surface</text>'
++'<rect x="12" y="92" width="138" height="30" fill="#e4002b"/><text x="160" y="112" font-size="13" font-weight="600" fill="currentColor">Micro-patterned — about 98.6% fewer</text>'
++'<text x="12" y="152" font-size="12" fill="#8d8a84">Laboratory test only, May et al. 2014. Bars drawn to the log scale reported.</text></svg>';
+
+// VAP estimator
+const vap=document.getElementById('vapCount'),vOut=document.getElementById('vapOut'),vRes=document.getElementById('vapResult');
+function calcVap(){
+ const n=+vap.value;
+ vOut.textContent=n;
+ const base=Math.round(n*0.075),coated=Math.round(n*0.048),saved=base-coated;
+ vRes.innerHTML='At the NASCENT rates, roughly <strong>'+base+'</strong> VAP cases on plain tubes versus <strong>'+coated+'</strong> on silver-coated — about <strong style="color:var(--red)">'+saved+' cases avoided</strong> per year. Trial rates, not a prediction for any real unit.';
+}
+vap.addEventListener('input',calcVap);
+calcVap();
+}
+</script>
+</body>
+</html>
